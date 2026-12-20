@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.1.1 (2026-12-20)
 
 ### Bug Fixes
 
@@ -13,6 +13,7 @@
 - The playground is a workspace now: one `bun install` at the repo root installs its React / Three.js dependencies, so `bun run playground:dev` works from a fresh clone as the README says. One root `bun.lock` covers both packages; playground deps stay out of the published package (#47, #48, thanks @suprunchuk)
 - `prepublishOnly` cleans, builds and tests before every publish
 - `"sideEffects": false` for better tree-shaking
+- TypeScript 5.8 → 7 (native compiler) for typecheck and `.d.ts` emit; the shipped declarations are byte-identical (#48, thanks @suprunchuk)
 
 ---
 

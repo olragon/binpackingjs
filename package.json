@@ -1,6 +1,6 @@
 {
   "name": "binpackingjs",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "2D and 3D Bin Packing library with TypeScript and immutable design",
   "type": "module",
   "workspaces": ["playground"],
@@ -61,6 +61,6 @@
   "license": "MIT",
   "devDependencies": {
     "@types/bun": "^1.3.14",
-    "typescript": "^5.8"
+    "typescript": "^7.0"
   }
 }
