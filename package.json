@@ -46,7 +46,7 @@
   "scripts": {
     "build": "bun run build:esm && bun run build:cjs && bun run build:types",
     "build:esm": "bun build src/index.ts src/2d/index.ts src/3d/index.ts --outdir dist/esm --format esm --splitting",
-    "build:cjs": "bun build src/index.ts src/2d/index.ts src/3d/index.ts --outdir dist/cjs --format cjs",
+    "build:cjs": "bun build src/index.ts src/2d/index.ts src/3d/index.ts --outdir dist/cjs --format cjs && echo '{\"type\": \"commonjs\"}' > dist/cjs/package.json",
     "build:types": "tsc --emitDeclarationOnly --outDir dist/types",
     "test": "bun test",
     "clean": "rm -rf dist",

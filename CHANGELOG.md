@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Bug Fixes
+
+- Fixed CommonJS entry points under Node.js: `require('binpackingjs')`, `/2d` and `/3d` threw `module is not defined in ES module scope` or returned `{}`, because the root `"type": "module"` made Node parse `dist/cjs/*.js` as ESM. The build now writes `dist/cjs/package.json` with `{"type": "commonjs"}`. New `test/node-interop.test.ts` loads the built package with real Node.js through `require` and `import` (#49, reported by @trackoor)
+
+---
+
 ## 4.0.0 (2026-05-13)
 
 ### Breaking Changes
