@@ -5,6 +5,52 @@
 ### Bug Fixes
 
 - Fixed CommonJS entry points under Node.js: `require('binpackingjs')`, `/2d` and `/3d` threw `module is not defined in ES module scope` or returned `{}`, because the root `"type": "module"` made Node parse `dist/cjs/*.js` as ESM. The build now writes `dist/cjs/package.json` with `{"type": "commonjs"}`. New `test/node-interop.test.ts` loads the built package with real Node.js through `require` and `import` (#49, reported by @trackoor)
+- Fixed the test suite on case-sensitive filesystems: tests imported `src/2D` / `src/3D` after the rename to `src/2d` / `src/3d`
+- Benchmark and load tests now set a per-test timeout above their own elapsed limit, so Bun's 5 s default no longer fails them first
+
+### Other
+
+- The playground is a workspace now: one `bun install` at the repo root installs its React / Three.js dependencies, so `bun run playground:dev` works from a fresh clone as the README says. One root `bun.lock` covers both packages; playground deps stay out of the published package (#47, #48, thanks @suprunchuk)
+- `prepublishOnly` cleans, builds and tests before every publish
+- `"sideEffects": false` for better tree-shaking
+
+---
+
+## 4.1.0 (2026-05-14)
+
+### New Features
+
+- **Dynamic float-safe factoring** — `pack2D` now uses the same integer factoring as `pack3D`, shared via a common helper. The factor is computed from input precision (up to 10 decimal places) instead of a hardcoded `100000`
+- **`factor` option** — pass a custom scale to `pack2D` / `pack3D`, or `1` to disable factoring
+
+### Bug Fixes
+
+- Fixed 2D float precision rejecting valid placements (e.g. `0.1 + 0.2 > 0.3`)
+
+---
+
+## 4.0.2 (2026-05-14)
+
+### Bug Fixes
+
+- Fixed case-sensitive import paths on Linux: `src/2D` / `src/3D` renamed to `src/2d` / `src/3d` to match package exports
+
+---
+
+## 4.0.1 (2026-05-14)
+
+### Bug Fixes
+
+- Fixed `Score.subtract` adding instead of subtracting
+- Fixed `maxWeight: 0` treated as unlimited (now correctly rejects all items)
+- Fixed infinite recursion in 3D `packToBin` / `getBiggerBinThan` via a visited set
+- Fixed 3D packed output mixing factored and original units
+- Fixed 3D volume overflow by computing volume from original units
+- Fixed `pruneFreeList` skipping the last free rectangle
+
+### Other
+
+- Added audit-issue tests, benchmarks, and load/stress tests
 
 ---
 

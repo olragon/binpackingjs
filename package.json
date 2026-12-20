@@ -3,6 +3,7 @@
   "version": "4.1.0",
   "description": "2D and 3D Bin Packing library with TypeScript and immutable design",
   "type": "module",
+  "workspaces": ["playground"],
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/types/index.d.ts",
@@ -43,6 +44,7 @@
     "url": "https://github.com/olragon/binpackingjs"
   },
   "files": ["dist", "src", "LICENSE", "README.md"],
+  "sideEffects": false,
   "scripts": {
     "build": "bun run build:esm && bun run build:cjs && bun run build:types",
     "build:esm": "bun build src/index.ts src/2d/index.ts src/3d/index.ts --outdir dist/esm --format esm --splitting",
@@ -51,8 +53,9 @@
     "test": "bun test",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
-    "playground:dev": "cd playground && bun run dev",
-    "playground:build": "cd playground && bun run build"
+    "prepublishOnly": "bun run clean && bun run build && bun test",
+    "playground:dev": "bun run --cwd playground dev",
+    "playground:build": "bun run --cwd playground build"
   },
   "author": "Long Nguyen",
   "license": "MIT",
